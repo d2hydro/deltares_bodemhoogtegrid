@@ -12,6 +12,17 @@ Develop a standalone, MIT-licensed Python package for reconstructing and griddin
 - Use BGT waterdelen and ondersteunende waterdelen to establish watercourse boundaries. Keep the 10 m target and 1 m / 0.5 m ambitions in mind; demonstrate performance before claiming scalability.
 - Prefer the simplest working solution. Avoid speculative abstractions and dependencies.
 
+## Coding conventions
+
+Transferability and readability take precedence over brevity. Write code that a new contributor at Deltares can understand, verify and maintain without relying on the original author or an AI agent.
+
+- Organise function bodies into logical processing blocks. Introduce each meaningful block with a short inline comment explaining its purpose, domain reasoning or non-obvious assumptions. Avoid comments that merely repeat individual statements.
+- Use NumPy-style docstrings for all functions and methods, including private helpers. Document parameters, return values and relevant exceptions using the appropriate sections. Keep simple helper docstrings proportionate, but do not omit them.
+- Document hydrological and numerical assumptions where they matter, including units, coordinate conventions, vertical datum, array dimensions, interpolation rules and NoData handling.
+- Use descriptive English identifiers and type annotations. Keep the main processing workflow recognisable; extract helpers where they improve clarity or reuse, not simply to shorten functions.
+- Write code comments, docstrings, tests and developer documentation in English. Keep comments and docstrings consistent with the implementation.
+- Review readability and completeness of documentation alongside correctness and performance.
+
 ## Contributing
 
 - Use readable Python, English identifiers and concise documentation. Follow existing formatting and testing conventions as they become established.
