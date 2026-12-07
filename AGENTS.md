@@ -2,38 +2,31 @@
 
 ## Project
 
-`deltares_bodemhoogtegrid` is een zelfstandige, MIT-gelicentieerde Python-package voor het bepalen en vergridden van bodemhoogten van watergangen op basis van HyDAMO-gegevens.
+Develop a standalone, MIT-licensed Python package for reconstructing and gridding watercourse bed elevations. The code must be transferable to Deltares and reusable by Waterlagen without depending on it. See [README.md](README.md) for scope and roadmap.
 
-De code wordt ontwikkeld voor overdracht aan Deltares en moet later eenvoudig bruikbaar zijn binnen `waterlagen`.
+## Architecture
 
-## Architectuur
+- Use D-HYDRO as the functional reference for longitudinal interpolation, including across hydroobject boundaries.
+- Investigate existing Xugrid functionality and the prototypes in [imod-python #1973](https://github.com/Deltares/imod-python/issues/1973) before introducing new algorithms.
+- Keep source preparation, network interpolation, spatial sampling and production orchestration separable. Read prepared input through configurable file paths; never import or depend on Waterlagen.
+- Use BGT waterdelen and ondersteunende waterdelen to establish watercourse boundaries. Keep the 10 m target and 1 m / 0.5 m ambitions in mind; demonstrate performance before claiming scalability.
+- Prefer the simplest working solution. Avoid speculative abstractions and dependencies.
 
-- Gebruik de bestaande xugrid-code en API als uitgangspunt.
-- Behoud bestaande algoritmen, namen en aanroepconventies waar mogelijk.
-- Documenteer noodzakelijke afwijkingen van de xugrid-API en hun gevolgen voor terugporten.
-- Vermijd onnodige afhankelijkheid van xugrid. Accepteer een afhankelijkheid alleen wanneer de technische of functionele voordelen dat rechtvaardigen.
-- Houd de functionele kern zelfstandig bruikbaar, zonder afhankelijkheid van `waterlagen`.
-- Introduceer geen adapterlagen of abstracties zonder aantoonbare noodzaak.
-- Optimaliseer niet voortijdig voor landelijke schaalbaarheid.
+## Contributing
 
-## Codekwaliteit
+- Use readable Python, English identifiers and concise documentation. Follow existing formatting and testing conventions as they become established.
+- Discuss consequential design choices in issues before implementation. Distinguish agreed requirements, suggestions and open decisions.
+- Keep changes focused; add reproducible tests for changed behavior and document API, input contracts and important decisions.
+- Compare interpolation against independent D-HYDRO reference data; distinguish source-data, interpolation and rasterization differences.
+- Do not commit credentials, machine-specific paths, large source datasets or data without redistribution permission.
+- Use focused branches and pull requests with a linked issue, a concise summary, verification results and remaining limitations. Request independent review for substantive changes.
+- Do not merge or publish releases without authorization.
 
-- Schrijf leesbare Python met een herkenbare functionele hoofdworkflow.
-- Pas DRY pragmatisch toe.
-- Gebruik functionele comments bij betekenisvolle verwerkingsstappen.
-- Houd de hoeveelheid modules, helpers en dependencies beperkt.
-- Gebruik bestaande Engelse Python-identifiers en Nederlandse hydrologische terminologie in Nederlandstalige documentatie.
+## Repository skills
 
-## Ontwikkelproces
+Optional, self-contained guidance for human and AI contributors:
 
-- Gebruik de centrale devtools-skills `architect`, `implement-plan`, `implementer`, `reviewer` en `cleanup-workdocs`.
-- Werk substantiële wijzigingen eerst uit in een functionele specificatie en technisch implementatieplan.
-- Laat implementaties onafhankelijk reviewen.
-- Behoud reproduceerbare regressietests.
-- Leg duurzame architectuurbesluiten vast in ADR's.
-- Bewaar tijdelijke implementatieplannen en reviewcases alleen zolang deze nodig zijn voor uitvoering, review of herstel.
-- Maak geen commits, pushes of PR's zonder expliciete opdracht.
+- [.agents/skills/contribute/SKILL.md](.agents/skills/contribute/SKILL.md): planning, implementation and review.
+- [.agents/skills/benchmark/SKILL.md](.agents/skills/benchmark/SKILL.md): numerical comparison and performance reporting.
 
-## Documentatie
-
-Documenteer de publieke API, relevante functionele keuzes en afwijkingen van xugrid. Houd documentatie compact, direct en gericht op gebruikers en ontwikkelaars.
+No external agent tooling is required.
